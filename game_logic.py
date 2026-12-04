@@ -20,7 +20,7 @@ class GameSession:
             return("TOO_HIGH")
         else:
             self.attempts+=1
-            if self.best_score==None or self.best_score > self.attempts:
+            if self.best_score == None or self.best_score > self.attempts:
                 self.best_score=self.attempts
             return(f"CORRECT {self.attempts} {self.best_score}")
 
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     game=GameSession()
     game.start()
     while True:
-        number=input("Introduce a number: ")
+        number=input("Enter a number: ")
         result = game.guess(int(number))
         print(result)
 
