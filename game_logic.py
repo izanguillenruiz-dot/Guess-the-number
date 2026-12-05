@@ -34,5 +34,6 @@ if __name__ == "__main__":
 
         if result.startswith("CORRECT"):
             print("¡Nueva ronda!")
+            print("New round")
             game.start()
         
