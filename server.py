@@ -6,6 +6,7 @@ PORT = 5000         #Door for my PC
 
 #Using 'with' when the program finishes or fails the port will close automatically
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket: #We use IP directions like IPv4 and the protocol TCP
+    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  #It is ver useful to use port 5000 when we finish a recent connection
     server_socket.bind((HOST, PORT)) #Associate the socket with the selected IP address and port
     server_socket.listen() #The server can receive calls in this port
     print(f"Server listen in {HOST}:{PORT}...")
