@@ -39,8 +39,15 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket: #We use
                     except ValueError:
                         response = "ERROR Invalid input"
             elif parts[0] == "QUIT":
+                #We include this conditional when the client enter "quit" before plays any round
+                if game.best_score is not None:
+                    summary = f"Your best score this session: {game.best_score} attempts"
+                else:
+                    summary = "Your best score this session: No rounds completed"                
+                connection.sendall((summary + "\n").encode("utf-8"))
                 break
             else:
                 response = "ERROR Invalid command"
 
             connection.sendall((response + "\n").encode("utf-8"))
+            

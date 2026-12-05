@@ -21,6 +21,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
         #If the user wants to finish the game, he just need to enter quit
         if user_input.lower() == "quit":
             client_socket.sendall("QUIT\n".encode("utf-8"))
+            summary = client_socket.recv(1024).decode("utf-8").strip() #We recieve the message
+            print(summary)
             print("Goodbye")
             break
 
@@ -45,6 +47,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
                 print("\nNew round started. Guess a number between 0 and 500")
             else: #play_again == n
                 client_socket.sendall("QUIT\n".encode("utf-8"))
+                summary = client_socket.recv(1024).decode("utf-8").strip() #We recieve the message
+                print(summary)
                 print("Thanks for playing")
                 break
         elif response.startswith("ERROR"):
